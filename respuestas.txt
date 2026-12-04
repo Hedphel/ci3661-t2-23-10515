@@ -1,0 +1,9 @@
+# Declaración de IA
+
+Se usó la herramienta Gemini para las siguientes consultas:
+
+- Consultas sobre la sintaxis de Prolog, y qué significan los prefijos ?, + en los argumentos de la "firma" de las funciones, 
+- Corrección de casos recursivos de algunos predicados
+
+# Respuestas a preguntas
+
