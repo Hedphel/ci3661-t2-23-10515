@@ -70,9 +70,7 @@ aplazado(Estudiante) :-
 % Verdadero si el estudiante aprobó todas las materias de la lista
 aprobo_todas(_, []).
 aprobo_todas(Estudiante, [M | Resto]) :-
-    cursa(Estudiante, M),
-    nota(Estudiante, M, Nota),
-    Nota >= 50,
+    aprobado(Estudiante, M), % Reusamos el predicado que ya creamos
     aprobo_todas(Estudiante, Resto).
 
 % puede_inscribir(?Estudiante, ?Materia)
