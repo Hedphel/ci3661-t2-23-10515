@@ -50,3 +50,17 @@ no_miembro(X, [C | Resto]) :-
     X \== C, no_miembro(X, Resto).
 
 % cadena_segura(+A, ?B, ?Camino)
+% Verdadero si Camino es una cadena de prelaciones de A a B sin repetir materias.
+cadena_segura(A, B, Camino) :-
+    cadena_segura_aux(A, B, [A], Camino).
+% Se usa una cadena auxiliar, guardando los visitados, acorde a la pista dada.
+    cadena_segura_aux(A, B, Visitados, [A, B]) :-
+    prela(A, B), no_miembro(B, Visitados).
+cadena_segura_aux(A, B, Visitados, [A | Resto]) :-
+    prela(A, C), no_miembro(C, Visitados),
+    cadena_segura_aux(C, B, [C | Visitados], Resto).
+
+
+
+
+
