@@ -24,6 +24,7 @@ prela(ci3641, ci3725).
 prela(ci2527, ci3725).
 prela(ci2613, ci3825).
 prela(ci3725, ci4721).
+prela(ci4721, ma1111).
 
 % ------------------------------------------------- tus predicados
 
@@ -59,8 +60,3 @@ cadena_segura(A, B, Camino) :-
 cadena_segura_aux(A, B, Visitados, [A | Resto]) :-
     prela(A, C), no_miembro(C, Visitados),
     cadena_segura_aux(C, B, [C | Visitados], Resto).
-
-
-
-
-
