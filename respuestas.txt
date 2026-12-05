@@ -17,7 +17,7 @@ Se usó la herramienta Gemini para las siguientes consultas:
 R: responde 2 veces: `true ; true ; false.`
 
 ¿Por qué? 
-R: Esto se debe a que, por la forma como funciona Prolog (usando backtracking), a la hora de usar `;` estamos pidiendo que vuelva a buscar otra solución válida dentro del árbol de búsqueda DFS que hace: primero identifica cursa(kyoko,  ma1111) con una nota menor a 50, y luego lo mismo con cursa(kyoko,  ci3725).
+R: Esto se debe a que, por la forma como funciona Prolog (usando backtracking), a la hora de usar `;` estamos pidiendo que vuelva a buscar otra solución válida dentro del árbol de búsqueda DFS. Materia es una variable interna de la regla que no aparece en la cabeza aplazado(Estudiante), por lo que al usar `;` primero identifica cursa(kyoko,  ma1111) con una nota menor a 50, y luego lo mismo con cursa(kyoko,  ci3725), y finalmente, con un último `;`, se agotan las opciones y devuelve `false`.
 
 ¿Es un error?
-R: No, es un comportamiento esperado, justamente por el comportamiento del motor de Prolog
+R: No, es un comportamiento esperado. Justamente por el comportamiento del motor de Prolog, se buscan todas las demostraciones posibles para una misma consulta.
