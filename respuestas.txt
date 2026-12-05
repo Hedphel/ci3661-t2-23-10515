@@ -9,4 +9,15 @@ Se usó la herramienta Gemini para las siguientes consultas:
 
 # Respuestas a preguntas
 
-1.c) 
+## 1.c)
+(por hacer)
+
+## 2.c)
+ ¿cuántas veces responde `aplazado(kyoko)` si pides más respuestas con ;? 
+R: responde 2 veces: `true ; true ; false.`
+
+¿Por qué? 
+R: Esto se debe a que, por la forma como funciona Prolog (usando backtracking), a la hora de usar `;` estamos pidiendo que vuelva a buscar otra solución válida dentro del árbol de búsqueda DFS que hace: primero identifica cursa(kyoko,  ma1111) con una nota menor a 50, y luego lo mismo con cursa(kyoko,  ci3725).
+
+¿Es un error?
+R: No, es un comportamiento esperado, justamente por el comportamiento del motor de Prolog
