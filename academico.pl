@@ -47,13 +47,13 @@ requisitos(ci2525, [ma1111]).
 % ------------------------------------------------- Problema 2
 
 % profesor_de(?Profesor, ?Estudiante)
-% Verdadero si el Profesor ha dictado una materia que curse el Estudiante
+% Verdadero si el Profesor ha dictado una materia que curse el Estudiante.
 profesor_de(Profesor, Estudiante) :-
     dicta(Profesor, Materia), 
     cursa(Estudiante, Materia).
 
 % aprobado(?Estudiante, ?Materia)
-% Verdadero si el Estudiante tiene una nota de 50 o más en la materia
+% Verdadero si el Estudiante tiene una nota de 50 o más en la materia.
 aprobado(Estudiante, Materia) :-
     cursa(Estudiante, Materia), 
     nota(Estudiante, Materia, Nota),
@@ -67,12 +67,21 @@ aplazado(Estudiante) :-
     Nota < 50.
 
 % aprobo_todas(?Estudiante, +Materias)
-% Verdadero si el estudiante aprobó todas las materias de la lista
+% Verdadero si el estudiante aprobó todas las materias de la lista.
 aprobo_todas(_, []).
 aprobo_todas(Estudiante, [M | Resto]) :-
     aprobado(Estudiante, M), % Reusamos el predicado que ya creamos
     aprobo_todas(Estudiante, Resto).
 
 % puede_inscribir(?Estudiante, ?Materia)
+% Verdadero si Materia tiene requisitos registrados y Estudiante los aprobó todos.
+puede_inscribir(Estudiante, Materia) :-
+    requisitos(Materia, Materias),
+    aprobo_todas(Estudiante, Materias).
 
 % companeros(?E1, ?E2)
+% Verdarero si ambos Estudiantes cursaron una misma materia
+companeros(Estudiante1, Estudiante2) :-
+    cursa(Estudiante1, Materia),
+    cursa(Estudiante2, Materia),
+    Estudiante1 \== Estudiante2.
