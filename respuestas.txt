@@ -7,11 +7,25 @@ Se usó la herramienta Gemini para las siguientes consultas:
 - Corrección y explicación sobre el uso de singletons
 - Manejo adecuado de comparaciones aritméticas
 - Corrección de las respuestas dadas en este mismo documento, corrigiendo imprecisiones en explicaciones.
+- Ayuda con los predicados de compresión de listas (esta es la parte que se me hizo más difícil)
+- Explicación de los cuatro modos (+,+), (+,-), (-,+), (-,-)
 
 # Respuestas a preguntas
 
 ## 1.c)
-(por hacer)
+
+¿Qué pasa con la consulta prelacion_total(ma1111, X) si se piden todas las respuestas con ;? 
+R: Primero, el predicado base prela(ma1111, X) da ma1112 y ci2525. Luego entra al predicado recursivo: para C = ma1112 falla (no tiene sucesores), y para C = ci2525 su caso base da ci2526 y ci2611.
+Después, en la recursión de ci2525 toma ci2526 -> ci2527 -> ci3725 -> ci4721 -> ma1111 y vuelve a empezar el mismo subárbol desde ma1111. Por eso no termina nunca y se repiten infinitamente las mismas materias al seguir pidiendo `;`.
+
+¿Y con prelacion_total(ci3661, ma1111)? 
+R: Responde false de inmediato, puesto que ci3661 no se encuentra entre los hechos del archivo prelaciones.pl. Tanto el predicado base como prela(ci3661, C) en la recursiva fallan de una vez, así que el árbol de búsqueda se corta en la raíz sin llegar al ciclo.
+
+¿Cambia algo si inviertes el orden de las dos cláusulas de tu prelacion_total? 
+R: prelacion_total(ma1111, X) se cuelga antes de dar con alguna respuesta válida, se termina en un "Stack limit exceeded". Esto se debe a que, al ir por la rama recursiva, ma1111 -> ci2525 -> ci2526 -> ci2527 -> ci3725 -> ci4721 -> ma1111 -> ...  entra en un ciclo infinito
+
+¿Y si inviertes el orden de los objetivos en la cláusula recursiva? 
+R: Ahora se vuelve recursiva por la izquierda con una variable C sin instanciar. En prelacion_total(ma1111, X), tras agotar el caso base (ma1112, ci2525), llama a prelacion_total(C, X) con C libre, y se entra en una recursión infinita generando cadenas hacia atrás.
 
 ## 2.c)
  ¿cuántas veces responde `aplazado(kyoko)` si pides más respuestas con ;? 
@@ -30,3 +44,7 @@ R: Relacionado a la pregunta 2.c), al usar `;` le estamos diciendo a Prolog que 
 ¿Qué pasa si la condición E1 \== E2 va al principio de la regla en vez de al final? 
 R: Si se consulta companeros(E1, E2) con la condición E1 \== E2 al final, Prolog primero liga `E1` y `E2` mediante los predicados de `cursa` y luego verifica que sean distintos, devolviendo únicamente parejas de estudiantes diferentes, como `E1 = madoka` y `E2 = homura`.
 Por el otrolado, poner `\==` al principio hace que `companeros(E1, E2)` no funcione adecuadamente, porque `E1` y `E2` son variables libres. Al principio, `E1` y `E2` son variables distintas y sin valor, por lo que `E1 \== E2` da `true`, y después Prolog las liga con el predicado `cursa`, y devuelve las parejas repetidas como `E1 = madoka`, `E2 = madoka`. La comparación \== debe ir al final, cuando ambas variables ya tienen valor.
+
+## 3.c)
+
+Aquí, D = [2, 3, 1, 0, 5, 1, 5]
