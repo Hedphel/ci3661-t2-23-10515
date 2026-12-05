@@ -6,6 +6,7 @@ Se usó la herramienta Gemini para las siguientes consultas:
 - Corrección de casos recursivos de algunos predicados (cadena_segura)
 - Corrección y explicación sobre el uso de singletons
 - Manejo adecuado de comparaciones aritméticas
+- Corrección de las respuestas dadas en este mismo documento, corrigiendo imprecisiones en explicaciones.
 
 # Respuestas a preguntas
 
@@ -21,3 +22,11 @@ R: Esto se debe a que, por la forma como funciona Prolog (usando backtracking), 
 
 ¿Es un error?
 R: No, es un comportamiento esperado. Justamente por el comportamiento del motor de Prolog, se buscan todas las demostraciones posibles para una misma consulta.
+
+## 2.e)
+¿por qué companeros(madoka, homura) tiene éxito más de una vez?
+R: Relacionado a la pregunta 2.c), al usar `;` le estamos diciendo a Prolog que haga backtracking para encontrar otra demostración de nuestra consulta. En este caso, `Materia` es una variable interna de la regla que no aparece en la cabeza del predicado, y en el archivo de academico, tenemos que Madoka y Homura coinciden en dos materias distintas: `ci2613` y `ci3661`.
+
+¿Qué pasa si la condición E1 \== E2 va al principio de la regla en vez de al final? 
+R: Si se consulta companeros(E1, E2) con la condición E1 \== E2 al final, Prolog primero liga `E1` y `E2` mediante los predicados de `cursa` y luego verifica que sean distintos, devolviendo únicamente parejas de estudiantes diferentes, como `E1 = madoka` y `E2 = homura`.
+Por el otrolado, poner `\==` al principio hace que `companeros(E1, E2)` no funcione adecuadamente, porque `E1` y `E2` son variables libres. Al principio, `E1` y `E2` son variables distintas y sin valor, por lo que `E1 \== E2` da `true`, y después Prolog las liga con el predicado `cursa`, y devuelve las parejas repetidas como `E1 = madoka`, `E2 = madoka`. La comparación \== debe ir al final, cuando ambas variables ya tienen valor.
