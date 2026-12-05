@@ -60,7 +60,7 @@ aprobado(Estudiante, Materia) :-
     Nota >= 50.
 
 % aplazado(?Estudiante)
-% Verdadero si el Estudiante tiene una nota menor a 50 en la materia.
+% Verdadero si el Estudiante tiene una nota menor a 50 en alguna materia.
 aplazado(Estudiante) :-
     cursa(Estudiante, Materia), 
     nota(Estudiante, Materia, Nota),
@@ -80,7 +80,7 @@ puede_inscribir(Estudiante, Materia) :-
     aprobo_todas(Estudiante, Materias).
 
 % companeros(?E1, ?E2)
-% Verdarero si ambos Estudiantes cursaron una misma materia
+% Verdadero si E1 y E2 son estudiantes distintos que cursan o cursaron una misma materia.
 companeros(Estudiante1, Estudiante2) :-
     cursa(Estudiante1, Materia),
     cursa(Estudiante2, Materia),

@@ -24,7 +24,6 @@ prela(ci3641, ci3725).
 prela(ci2527, ci3725).
 prela(ci2613, ci3825).
 prela(ci3725, ci4721).
-prela(ci4721, ma1111).
 
 % ------------------------------------------------- tus predicados
 
@@ -33,10 +32,6 @@ prela(ci4721, ma1111).
 prelacion_total(A, B) :- prela(A,B).
 prelacion_total(A, B) :- 
     prela(A, C), prelacion_total(C,B).
-
-concatenar([], Ys, Ys).
-concatenar([X | Xs], Ys, [X | Zs]) :-
-concatenar(Xs, Ys, Zs).
 
 % cadena(?A, ?B, ?Camino)
 % Verdadero si Camino es una lista de materias desde A hasta B donde cada una prela directamente a la siguiente.
@@ -54,8 +49,9 @@ no_miembro(X, [C | Resto]) :-
 % Verdadero si Camino es una cadena de prelaciones de A a B sin repetir materias.
 cadena_segura(A, B, Camino) :-
     cadena_segura_aux(A, B, [A], Camino).
-% Se usa una cadena auxiliar, guardando los visitados, acorde a la pista dada.
-    cadena_segura_aux(A, B, Visitados, [A, B]) :-
+% cadena_segura_aux(+A, ?B, +Visitados, ?Camino)
+% Verdadero si Camino es una cadena de prelaciones desde A hasta B sin pasar por materias en Visitados.
+cadena_segura_aux(A, B, Visitados, [A, B]) :-
     prela(A, B), no_miembro(B, Visitados).
 cadena_segura_aux(A, B, Visitados, [A | Resto]) :-
     prela(A, C), no_miembro(C, Visitados),
