@@ -91,3 +91,5 @@ La primera respuesta, que es la que vemos, usa únicamente la segunda cláusula 
 C = L, L = [] .
 
 Al pedir una primera respuesta, se va al caso base []. Pero si se piden más respuestas con ; entonces la segunda cláusula (Elem-1) sigue generando pares de listas sin evaluar N > 1.
+
+Sí se podría tener un solo predicado, pero habría que evitar comparaciones no unificantes como == y operaciones aritméticas unidireccionales (> / is) sobre variables libres. Como está ahora, falla porque == falla si tenemos una variable libre en vez de unificar.
