@@ -48,3 +48,46 @@ Por el otrolado, poner `\==` al principio hace que `companeros(E1, E2)` no funci
 ## 3.c)
 
 Aquí, D = [2, 3, 1, 0, 5, 1, 5]
+
+Para comprimir/2:
+
+?- comprimir([2, 3, 1, 0, 5, 1, 5], [2-1, 3-1, 1-1, 0-1, 5-1, 1-1, 5-1]).
+true.
+
+comprimir_aux recorre la lista de entrada comparando cada elemento con Actual usando == y \==. Como todos los dígitos consecutivos son distintos, siempre se entra en la cláusula \== y se construyen los pares que unifican con el segundo argumento.
+
+?- comprimir([2, 3, 1, 0, 5, 1, 5], C).
+C = [2-1, 3-1, 1-1, 0-1, 5-1, 1-1, 5-1].
+
+Como Lista está instanciada, comprimir_aux va contando cada corrida con Actual, Cuenta y con is (Cuenta siempre es un número conocido), y se liga Comprimida elemento a elemento hasta llegar al caso base [].
+
+?- comprimir(L, [2-1, 3-1, 1-1, 0-1, 5-1, 1-1, 5-1]).
+L = [2, 3, 1, 0, 5, 1, 5] .
+Todas las cantidades del carnet son 1, así que se entra en la tercera cláusula (X \== Actual es verdadero porque X es una variable libre distinta de Actual) y unifica Actual con cada dígito del segundo argumento.
+
+?- comprimir(L, C).
+L = C, C = [] .
+
+Con ; se generan infinitas soluciones. Esto se debe porque, primero, se unifica con el caso base comprimir([], []). Después, al pedir más soluciones con ;, X y Actual son variables libres distintas, así que X == Actual falla y X \== Actual siempre tiene éxito,
+
+Para expandir/2:
+
+expandir([2-1, 3-1, 1-1, 0-1, 5-1, 1-1, 5-1], [2, 3, 1, 0, 5, 1, 5]).
+true .
+
+Como cada par tiene solo la cantidad 1, entonces se entra en el segundo predicado expandir([Elem-1 | RestoC], [Elem | RestoL]), y se unifica cada Elem con el dígito correspondiente de la lista derecha hasta llegar a [].
+
+?- expandir([2-1, 3-1, 1-1, 0-1, 5-1, 1-1, 5-1], L).
+L = [2, 3, 1, 0, 5, 1, 5] .
+
+Como Comprimida está instanciada, va aplicando la segunda cláusula y se construye L hasta llegar al caso base []
+
+?- expandir(C, [2, 3, 1, 0, 5, 1, 5]).
+C = [2-1, 3-1, 1-1, 0-1, 5-1, 1-1, 5-1] .
+
+La primera respuesta, que es la que vemos, usa únicamente la segunda cláusula (Elem-1), con cada elemento con cuenta 1. Pero si hacemos backtracking con ; entonces se entra a la tercera cláusula y evalúa N > 1 con N sin instanciar, lo que lanza un error: "Arguments are not sufficiently instantiated".
+
+?- expandir(C, L).
+C = L, L = [] .
+
+Al pedir una primera respuesta, se va al caso base []. Pero si se piden más respuestas con ; entonces la segunda cláusula (Elem-1) sigue generando pares de listas sin evaluar N > 1.
